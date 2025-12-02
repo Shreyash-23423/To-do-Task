@@ -190,3 +190,19 @@
 .delete-btn:hover {
   background-color: #d9363e;
 }
+/* Download PDF Button */
+.download-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background-color 0.2s;
+}
+
+.download-btn:hover {
+  background-color: #218838;
+}
