@@ -1,43 +1,142 @@
+/* ===========================
+   Home Page Container
+=========================== */
 .home-container {
   text-align: center;
   padding: 2rem;
+  animation: fadeIn 0.6s ease-in-out;
 }
 
+.home-container h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* ===========================
+   Card Grid
+=========================== */
 .card-grid {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   margin-top: 2rem;
+  padding: 10px;
 }
 
+/* ===========================
+   Task Card (floating glass UI)
+=========================== */
 .task-card {
-  background: #fff;
-  padding: 1.2rem;
-  border-radius: 14px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 1.4rem;
   cursor: pointer;
-  transition: 0.25s ease;
-  border-left: 5px solid #007bff;
+  transition: 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+  /* Floating animation */
+  animation: floatCard 4s ease-in-out infinite;
 }
 
 .task-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
 }
 
+/* ===========================
+   Completed Task Style
+=========================== */
 .task-card.done {
-  border-left: 5px solid #28a745;
-  background: #e8ffe9;
+  background: rgba(0, 255, 128, 0.15);
+  border: 1px solid rgba(0, 255, 128, 0.4);
+  box-shadow: 0 8px 25px rgba(0, 255, 128, 0.25);
 }
 
+.task-card.done:hover {
+  box-shadow: 0 14px 35px rgba(0, 255, 128, 0.35);
+}
+
+/* ===========================
+   Status Badge
+=========================== */
 .status {
   font-weight: bold;
   font-size: 14px;
-  color: #555;
+  margin-top: 10px;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--text-secondary);
 }
 
+.task-card.done .status {
+  background: rgba(0, 255, 128, 0.3);
+  color: #0d7a37;
+}
+
+/* ===========================
+   Dates Text
+=========================== */
 .dates {
-  font-size: 13px;
-  margin: 8px 0;
-  color: #666;
+  font-size: 14px;
+  margin: 10px 0;
+  color: var(--text-secondary);
+}
+
+/* ===========================
+   Floating Animation Keyframes
+=========================== */
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Page Fade-In */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===========================
+   Dark Theme Support
+=========================== */
+:root {
+  --text-primary: #111;
+  --text-secondary: #444;
+}
+
+body.dark {
+  --text-primary: #f5f5f5;
+  --text-secondary: #cccccc;
+  background: #121212;
+}
+
+body.dark .task-card {
+  background: rgba(30, 30, 30, 0.6);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .task-card.done {
+  background: rgba(0, 255, 128, 0.15);
+}
+
+body.dark .status {
+  background: rgba(255, 255, 255, 0.1);
 }

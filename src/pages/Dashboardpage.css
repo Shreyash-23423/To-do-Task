@@ -1,0 +1,297 @@
+/* Scoped Dashboard */
+.dashboard-page {
+  padding: 2rem;
+  animation: fadeIn 0.6s ease;
+}
+
+/* 🌙 Light/Dark Toggle Button */
+.theme-toggle {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+  transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Grid */
+.dashboard-page .card-grid {
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 1rem;
+}
+
+/* ✨ GLASS TASK CARD */
+.dashboard-page .task-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  padding: 1.4rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s ease;
+  animation: floatUp 0.4s ease;
+}
+
+.dashboard-page .task-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Completed */
+.dashboard-page .task-card.done {
+  border-left: 6px solid #28a745;
+  background: var(--glass-done);
+  animation: pulse 0.6s ease;
+}
+
+/* Text */
+.dashboard-page h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.dashboard-page .dates {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.dashboard-page .status {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text-light);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.97); }
+  70% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+/* 🌞 Light Mode Variables */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-done: rgba(210, 255, 210, 0.4);
+  --border: rgba(180, 180, 180, 0.35);
+  --text: #222;
+  --text-light: #555;
+  --shadow: 0 4px 15px rgba(0,0,0,0.12);
+  --shadow-hover: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* 🌙 DARK MODE (Activated by JS adding body.dark-mode) */
+.dark-mode {
+  --glass-bg: rgba(30, 30, 30, 0.45);
+  --glass-done: rgba(20, 60, 20, 0.45);
+  --border: rgba(255,255,255,0.15);
+  --text: #f1f1f1;
+  --text-light: #d1d1d1;
+  --shadow: 0 4px 15px rgba(0,0,0,0.4);
+  --shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
+  background: #111;
+  color: white;
+}
+
+/* --------------------------- */
+/* 🔥 Premium Glass Dashboard  */
+/* --------------------------- */
+
+:root {
+  --primary: #4f7cff;
+  --danger: #ff4d4f;
+  --success: #28c76f;
+  --bg-light: #f0f2f5;
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --text: #222;
+}
+
+/* 🌙 Dark Mode */
+.dark {
+  --bg-light: #0d1117;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text: #e6e6e6;
+  --primary: #7ca0ff;
+  --danger: #ff6b6d;
+}
+
+.dashboard-container {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+
+  background: var(--glass-bg);
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(15px) saturate(180%);
+  -webkit-backdrop-filter: blur(15px) saturate(180%);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: var(--text);
+
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Title */
+.dashboard-container h1 {
+  font-size: 30px;
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #4f7cff, #7aa5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Add Task Input Group */
+.add-task {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--glass-bg);
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+
+  animation: slideUp 0.6s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Inputs */
+.add-task input[type="text"],
+.add-task input[type="date"] {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.15);
+  width: 100%;
+  color: var(--text);
+
+  transition: 0.3s;
+}
+
+.add-task input[type="text"]:focus,
+.add-task input[type="date"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+}
+
+/* Add Button */
+.add-task button {
+  background: var(--primary);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-task button:hover {
+  transform: translateY(-2px);
+  background: #3d63d9;
+}
+
+/* Task List */
+.task-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 16px;
+  border-radius: 14px;
+  margin: 12px 0;
+  color: var(--text);
+
+  display: flex;
+  justify-content: space-between;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+
+  animation: fadeIn 0.4s ease;
+}
+
+.task-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* Completed Task */
+.task-text.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Delete Button */
+.delete-btn {
+  background: var(--danger);
+  color: #fff;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.delete-btn:hover {
+  background: #c9383a;
+  transform: scale(1.05);
+}
+
+/* PDF Button */
+.download-btn {
+  margin-top: 15px;
+  background: var(--success);
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.download-btn:hover {
+  background: #1ea75c;
+  transform: translateY(-2px);
+}

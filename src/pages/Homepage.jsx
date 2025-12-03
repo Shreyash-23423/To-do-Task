@@ -1,6 +1,14 @@
-import "./HomePage.css";
+import { useState, useEffect } from "react";
+import "./Homepage.css";
 
-function HomePage({ tasks, setTasks }) {
+function Homepage({ tasks, setTasks }) {
+  const [dark, setDark] = useState(false);
+
+  // Apply dark/light theme to body
+  useEffect(() => {
+    document.body.classList.toggle("dark-mode", dark);
+  }, [dark]);
+
   const toggleTask = (id) => {
     setTasks(
       tasks.map((task) =>
@@ -10,12 +18,18 @@ function HomePage({ tasks, setTasks }) {
   };
 
   return (
-    <div className="home-container">
-      <h1>Your Tasks</h1>
+    <div className="dashboard-page">
+
+      {/* 🌙☀️ Theme Toggle */}
+      <button className="theme-toggle" onClick={() => setDark(!dark)}>
+        {dark ? "☀ Light Mode" : "🌙 Dark Mode"}
+      </button>
+
+      <h2>Your Tasks</h2>
 
       <div className="card-grid">
         {tasks.length === 0 ? (
-          <p>No tasks added yet.</p>
+          <p>No tasks yet.</p>
         ) : (
           tasks.map((task) => (
             <div
@@ -24,12 +38,10 @@ function HomePage({ tasks, setTasks }) {
               onClick={() => toggleTask(task.id)}
             >
               <h3>{task.text}</h3>
-
               <p className="dates">
                 Start: {task.startDate || "--"} <br />
                 End: {task.endDate || "--"}
               </p>
-
               <span className="status">
                 {task.completed ? "✔ Done" : "⏳ Pending"}
               </span>
@@ -41,4 +53,4 @@ function HomePage({ tasks, setTasks }) {
   );
 }
 
-export default HomePage;
+export default Homepage;

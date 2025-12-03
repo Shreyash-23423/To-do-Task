@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import jsPDF from "jspdf";
+import"./DashboardPage.css";
 
 function DashboardPage({ tasks, setTasks }) {
   const [newTask, setNewTask] = useState("");
