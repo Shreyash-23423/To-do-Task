@@ -33,9 +33,11 @@ body {
   align-items: center;
   justify-content: space-between;
 
-  background: var(--nav-bg);
+  /* ALWAYS DARK NAVBAR */
+  background: rgba(30, 30, 35, 0.8);
   backdrop-filter: blur(14px);
-  box-shadow: 0 4px 18px var(--shadow);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
 
   padding: 16px 25px;
   border-radius: 18px;
@@ -49,7 +51,7 @@ body {
 .nav-links a {
   margin: 0 12px;
   text-decoration: none;
-  color: var(--text);
+  color: white;  /* Always white */
   font-weight: 600;
   transition: 0.3s;
 }
@@ -58,10 +60,8 @@ body {
   opacity: 0.7;
 }
 
-/* App title */
 .app-title {
-  color: var(--text);
-  margin: 0;
+  color: white; /* Always white */
 }
 
 /* ------------------ */

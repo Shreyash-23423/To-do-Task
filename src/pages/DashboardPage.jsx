@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import jsPDF from "jspdf";
-import"./DashboardPage.css";
+import "./DashboardPage.css";
 
 function DashboardPage({ tasks, setTasks }) {
   const [newTask, setNewTask] = useState("");
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
+  const [priority, setPriority] = useState("Low");
+  const [category, setCategory] = useState("Personal");
 
   const addTask = () => {
     if (!newTask.trim()) return;
@@ -16,6 +18,8 @@ function DashboardPage({ tasks, setTasks }) {
       completed: false,
       startDate,
       endDate,
+      priority,
+      category,
     };
 
     setTasks([...tasks, newTaskObj]);
@@ -23,6 +27,8 @@ function DashboardPage({ tasks, setTasks }) {
     setNewTask("");
     setStartDate("");
     setEndDate("");
+    setPriority("Low");
+    setCategory("Personal");
   };
 
   const toggleTask = (id) => {
@@ -63,11 +69,14 @@ function DashboardPage({ tasks, setTasks }) {
 
         doc.setFont("helvetica", "normal");
         doc.setFontSize(12);
-        doc.text(`Status: ${task.completed ? "Completed" : "Pending"}`, 20, y);
+        doc.text(`Priority: ${task.priority}`, 20, y);
+        y += 7;
+
+        doc.text(`Category: ${task.category}`, 20, y);
         y += 7;
 
         doc.text(
-          `Start Date: ${task.startDate || "--"}     End Date: ${task.endDate || "--"}`,
+          `Start: ${task.startDate || "--"}   End: ${task.endDate || "--"}`,
           20,
           y
         );
@@ -115,7 +124,30 @@ function DashboardPage({ tasks, setTasks }) {
           </label>
         </div>
 
-        <button onClick={addTask}>Add Task</button>
+        {/* Priority */}
+        <label>
+          Priority:
+          <select value={priority} onChange={(e) => setPriority(e.target.value)}>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </label>
+
+        {/* Category */}
+        <label>
+          Category:
+          <select value={category} onChange={(e) => setCategory(e.target.value)}>
+            <option>Personal</option>
+            <option>Work</option>
+            <option>Study</option>
+            <option>Shopping</option>
+            <option>Fitness</option>
+          </select>
+        </label>
+
+        {/* Floating Add Button */}
+        <button className="fab" onClick={addTask}>+</button>
       </div>
 
       <button onClick={downloadPDF} className="download-btn">
@@ -134,6 +166,16 @@ function DashboardPage({ tasks, setTasks }) {
               >
                 {task.text}
               </span>
+
+              <div className="task-meta">
+                <span className={`priority-badge ${task.priority.toLowerCase()}`}>
+                  {task.priority}
+                </span>
+
+                <span className="category-badge">
+                  {task.category}
+                </span>
+              </div>
 
               <div className="task-dates">
                 <small>Start: {task.startDate}</small>

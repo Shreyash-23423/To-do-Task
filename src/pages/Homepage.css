@@ -140,3 +140,55 @@ body.dark .task-card.done {
 body.dark .status {
   background: rgba(255, 255, 255, 0.1);
 }
+
+/* badge container inside card */
+.task-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* badges group */
+.badges {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Priority Badge */
+.priority-badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* colors (Low / Medium / High) */
+.priority-badge.low {
+  background: #28a745;
+}
+
+.priority-badge.medium {
+  background: #ffb703;
+  color: #111;
+}
+
+.priority-badge.high {
+  background: #e63946;
+}
+
+/* Category badge */
+.category-badge {
+  background: rgba(255,255,255,0.08);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+

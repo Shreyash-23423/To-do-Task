@@ -4,7 +4,7 @@
   animation: fadeIn 0.6s ease;
 }
 
-/* 🌙 Light/Dark Toggle Button */
+/*  Light/Dark Toggle Button */
 .theme-toggle {
   background: var(--card-bg);
   backdrop-filter: blur(12px);
@@ -31,7 +31,7 @@
   margin-top: 1rem;
 }
 
-/* ✨ GLASS TASK CARD */
+/*  GLASS TASK CARD */
 .dashboard-page .task-card {
   background: var(--glass-bg);
   backdrop-filter: blur(18px);
@@ -95,7 +95,7 @@
   100% { transform: scale(1); }
 }
 
-/* 🌞 Light Mode Variables */
+/*  Light Mode Variables */
 :root {
   --glass-bg: rgba(255, 255, 255, 0.45);
   --glass-done: rgba(210, 255, 210, 0.4);
@@ -106,7 +106,7 @@
   --shadow-hover: 0 10px 30px rgba(0,0,0,0.18);
 }
 
-/* 🌙 DARK MODE (Activated by JS adding body.dark-mode) */
+/*  DARK MODE (Activated by JS adding body.dark-mode) */
 .dark-mode {
   --glass-bg: rgba(30, 30, 30, 0.45);
   --glass-done: rgba(20, 60, 20, 0.45);
@@ -159,6 +159,13 @@
 
   animation: fadeIn 0.8s ease;
 }
+.dashboard-container {
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+  margin: 40px auto;
+}
+
 
 @keyframes fadeIn {
   from {
@@ -178,91 +185,93 @@
   -webkit-text-fill-color: transparent;
 }
 
-/* Add Task Input Group */
+/* Add Task Input Group *//* FIXED + PREMIUM Add Task Box */
 .add-task {
   display: flex;
+  flex-direction: column;
   gap: 12px;
-  flex-wrap: wrap;
-  background: var(--glass-bg);
-  padding: 15px;
-  border-radius: 14px;
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
+  padding: 18px;
+  border-radius: 16px;
 
-  animation: slideUp 0.6s ease;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-/* Inputs */
-.add-task input[type="text"],
-.add-task input[type="date"] {
-  padding: 10px;
+/* TEXT INPUT */
+.add-task input[type="text"] {
+  width: 95%;
+  padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.15);
-  width: 100%;
-  color: var(--text);
-
-  transition: 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
 }
 
-.add-task input[type="text"]:focus,
-.add-task input[type="date"]:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 6px var(--primary);
+.add-task input[type="text"]:focus {
+  border-color: #4e8cff;
 }
 
-/* Add Button */
-.add-task button {
-  background: var(--primary);
-  color: white;
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: none;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.add-task button:hover {
-  transform: translateY(-2px);
-  background: #3d63d9;
-}
-
-/* Task List */
-.task-item {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  padding: 16px;
-  border-radius: 14px;
-  margin: 12px 0;
-  color: var(--text);
-
+/* DATE GROUP */
+.date-group {
   display: flex;
-  justify-content: space-between;
-
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  transition: 0.3s ease;
-
-  animation: fadeIn 0.4s ease;
+  justify-content: space-evenly;
 }
 
-.task-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+.date-group label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
 }
 
-/* Completed Task */
-.task-text.completed {
-  text-decoration: line-through;
-  opacity: 0.5;
+.date-group input[type="date"] {
+  margin-top: 5px;
+  padding: 10px;
+  width: 50%;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.6);
 }
 
+/* ADD BUTTON — PREMIUM */
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #006eff, #0044aa);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 18px rgba(0, 89, 255, 0.45);
+}
+
+
+/* Add Task button */
+.add-btn {
+  width: fit-content;
+  background: #006cff;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  align-self: flex-end;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.add-btn:hover {
+  background: #0053c7;
+}
 /* Delete Button */
 .delete-btn {
   background: var(--danger);
@@ -294,4 +303,63 @@
 .download-btn:hover {
   background: #1ea75c;
   transform: translateY(-2px);
+}
+
+
+.fab {
+  position: fixed;
+  bottom: 40px;
+  right: 20px;
+  width: 60px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: #4c8bf5;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: 0.2s;
+}
+
+.fab:hover {
+  background: #2764cc;
+  transform: scale(1.1);
+}
+
+.task-meta {
+  margin: 8px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Category Badge */
+.category-badge {
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* Priority Badges (already partly in your file but include all) */
+.priority-badge {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: white;
+}
+
+.priority-badge.low {
+  background: #4caf50;
+}
+
+.priority-badge.medium {
+  background: #ffc107;
+  color: black;
+}
+
+.priority-badge.high {
+  background: #e74c3c;
 }
